@@ -1,0 +1,25 @@
+name: Integrar librerias Nx en Shell
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.SHELL_DISPATCH_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@mercadofabio'
+      - run: npm install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.SHELL_DISPATCH_TOKEN }}
+      - run: npx nx build tpi-nx-shell
